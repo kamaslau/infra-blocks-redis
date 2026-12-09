@@ -1,4 +1,4 @@
-name: trial-redis
+name: infra-blocks-redis
 
 volumes:
   redis_data:
@@ -16,6 +16,4 @@ services:
     ports:
       - ${PORT-6379}:6379
     volumes:
-      - type: volume
-        source: redis_data
-        target: /data
+      - redis_data:/data

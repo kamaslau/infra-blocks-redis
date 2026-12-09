@@ -8,7 +8,9 @@ A unit, not a demo: one service, one port, one documented credential, disposable
 
 Typical use: a cache, a session store, or a job queue that has to exist before the application that fills it can be tested.
 
-[Redis](https://redis.io/docs/) with the [official Node.js client](https://redis.io/docs/clients/nodejs/). Desktop clients: [RedisInsight](https://redis.io/insight/) or [Another Redis Desktop Manager](https://github.com/qishibo/AnotherRedisDesktopManager).
+[Redis](https://redis.io/docs/) from [its Docker Hub registry](https://hub.docker.com/r/redis/redis-stack-server), with the [official Node.js client](https://redis.io/docs/clients/nodejs/) starter.
+
+Desktop clients: [RedisInsight](https://redis.io/insight/) or [Another Redis Desktop Manager](https://github.com/qishibo/AnotherRedisDesktopManager).
 
 ## Service URL
 
@@ -74,12 +76,12 @@ curl -s http://127.0.0.1:3000/
 # Get (200 OK) { key: 'sample-key:lastRequestedAt', value: '1763000000000' }
 ```
 
-| What happened | What you see | Process |
-|---|---|---|
-| Store unreachable at startup | `Connect (503 Service Unavailable) redis unreachable: redis://localhost:6379` | exits `1` |
-| Connection drops while serving | `Client (503 Service Unavailable) Socket closed unexpectedly`, request answers `503` | keeps running |
-| Command refused (wrong type, OOM) | request answers `500` with `{ "error": "Internal Server Error" }` | keeps running |
-| `APP_PORT` already in use | `Listen (409 Conflict) listen EADDRINUSE: address already in use :::3000` | exits `1` |
+| What happened                     | What you see                                                                         | Process       |
+| --------------------------------- | ------------------------------------------------------------------------------------ | ------------- |
+| Store unreachable at startup      | `Connect (503 Service Unavailable) redis unreachable: redis://localhost:6379`        | exits `1`     |
+| Connection drops while serving    | `Client (503 Service Unavailable) Socket closed unexpectedly`, request answers `503` | keeps running |
+| Command refused (wrong type, OOM) | request answers `500` with `{ "error": "Internal Server Error" }`                    | keeps running |
+| `APP_PORT` already in use         | `Listen (409 Conflict) listen EADDRINUSE: address already in use :::3000`            | exits `1`     |
 
 The client retries three times before giving up, because the default strategy retries forever and leaves `connect()` unsettled — the process would log without ever failing. Message language follows `LANG` / `LC_ALL`, matched against `listLanguages()` from the installed http-response-text (`de`, `en`, `es`, `fr`, `ja`, `zh` today); anything else falls back to English.
 
