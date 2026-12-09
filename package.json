@@ -19,9 +19,9 @@
     "test": "node --test"
   },
   "dependencies": {
-    "http-response-text": "^0.14.0",
+    "http-response-text": "^0.14.1",
     "koa": "^3.3.0",
-    "redis": "^6.3.1"
+    "redis": "^6.4.0"
   },
   "repository": {
     "type": "git",
